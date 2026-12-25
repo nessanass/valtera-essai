@@ -961,3 +961,61 @@ details.ffold .fmgrid label.chk{flex-direction:row;align-items:center}
   .vacts .vbig{flex:1 1 100%;order:-1}
   .estrow{grid-template-columns:1fr auto}.estrow>span:nth-child(2){grid-column:1/-1;order:3}
 }
+
+/* =====================================================================
+   vt-v54 : une couleur par section (Témoins bleu, Carte vert, Visites orange, Administration framboise, Études violet)
+   ===================================================================== */
+:root{--sale:#2f6bf0;--rent:#d97706;--pdp:#9b4ddb;--c-tem:#2f6bf0;--c-map:#0e9f6e;--c-vis:#e2620a;--c-adm:#d6336c;--c-etu:#7c4ddb;--c-note:#0891b2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sale:#6e9bff;--rent:#f5a524;--pdp:#b88bef;--c-tem:#6e9bff;--c-map:#34c98f;--c-vis:#ff8a3d;--c-adm:#f0628f;--c-etu:#a98bf5;--c-note:#22c3e6}}
+:root[data-theme="dark"]{--sale:#6e9bff;--rent:#f5a524;--pdp:#b88bef;--c-tem:#6e9bff;--c-map:#34c98f;--c-vis:#ff8a3d;--c-adm:#f0628f;--c-etu:#a98bf5;--c-note:#22c3e6}
+:root[data-sec="temoins"]{--navy:#0e2a63;--navy-2:#163a82;--navy-3:#2450a8;--on-navy-2:#b9cbf0;--brand:#2f6bf0;--brand-2:#2155cf;--brand-soft:#e8effe}
+@media (prefers-color-scheme:dark){:root[data-sec="temoins"]:not([data-theme="light"]){--navy:#0a1a3a;--navy-2:#12285a;--navy-3:#1c3874;--on-navy-2:#9fb6e6;--brand:#6e9bff;--brand-2:#93b4ff;--brand-soft:#172a52}}
+:root[data-theme="dark"][data-sec="temoins"]{--navy:#0a1a3a;--navy-2:#12285a;--navy-3:#1c3874;--on-navy-2:#9fb6e6;--brand:#6e9bff;--brand-2:#93b4ff;--brand-soft:#172a52}
+:root[data-sec="carte"]{--navy:#053b2c;--navy-2:#0a5240;--navy-3:#11684f;--on-navy-2:#a9d9c7;--brand:#0e9f6e;--brand-2:#0b8159;--brand-soft:#e1f6ee}
+@media (prefers-color-scheme:dark){:root[data-sec="carte"]:not([data-theme="light"]){--navy:#05261d;--navy-2:#0b3b2e;--navy-3:#10503e;--on-navy-2:#93cdb7;--brand:#34c98f;--brand-2:#5dd8a8;--brand-soft:#0f3327}}
+:root[data-theme="dark"][data-sec="carte"]{--navy:#05261d;--navy-2:#0b3b2e;--navy-3:#10503e;--on-navy-2:#93cdb7;--brand:#34c98f;--brand-2:#5dd8a8;--brand-soft:#0f3327}
+:root[data-sec="visites"]{--navy:#5a2307;--navy-2:#7a320e;--navy-3:#994116;--on-navy-2:#f5c9a8;--brand:#e2620a;--brand-2:#c2520a;--brand-soft:#fdeee2}
+@media (prefers-color-scheme:dark){:root[data-sec="visites"]:not([data-theme="light"]){--navy:#2e1405;--navy-2:#45200b;--navy-3:#5e2d12;--on-navy-2:#e9b996;--brand:#ff8a3d;--brand-2:#ffa466;--brand-soft:#3a2010}}
+:root[data-theme="dark"][data-sec="visites"]{--navy:#2e1405;--navy-2:#45200b;--navy-3:#5e2d12;--on-navy-2:#e9b996;--brand:#ff8a3d;--brand-2:#ffa466;--brand-soft:#3a2010}
+:root[data-sec="admin"]{--navy:#5b0f2e;--navy-2:#7a1840;--navy-3:#962452;--on-navy-2:#f1b8cc;--brand:#d6336c;--brand-2:#b82a5b;--brand-soft:#fce7ef}
+@media (prefers-color-scheme:dark){:root[data-sec="admin"]:not([data-theme="light"]){--navy:#2e0818;--navy-2:#451026;--navy-3:#5e1834;--on-navy-2:#e3a6bb;--brand:#f0628f;--brand-2:#f48aab;--brand-soft:#3b1424}}
+:root[data-theme="dark"][data-sec="admin"]{--navy:#2e0818;--navy-2:#451026;--navy-3:#5e1834;--on-navy-2:#e3a6bb;--brand:#f0628f;--brand-2:#f48aab;--brand-soft:#3b1424}
+#tray,dialog#etude{--navy:#33186e;--navy-2:#45228f;--navy-3:#5a2fb0;--on-navy-2:#cdbdf2;--brand:#7c4ddb;--brand-2:#6a3cc8;--brand-soft:#efe8fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#tray,dialog#etude){--navy:#1c0f3d;--navy-2:#2a1758;--navy-3:#3a2276;--on-navy-2:#b7a5e6;--brand:#a98bf5;--brand-2:#c0a9f8;--brand-soft:#251a45}}
+:root[data-theme="dark"] :is(#tray,dialog#etude){--navy:#1c0f3d;--navy-2:#2a1758;--navy-3:#3a2276;--on-navy-2:#b7a5e6;--brand:#a98bf5;--brand-2:#c0a9f8;--brand-soft:#251a45}
+/* passage doux d'une section à l'autre */
+.bar,.mods,.hero::before,.btn.pri,.mods button,.mods button::after{transition:background-color .25s,color .2s,border-color .25s,box-shadow .25s}
+/* zone d'en-tête : couleur de la section + halo léger en bas à droite */
+.hero::before{background:radial-gradient(520px 200px at 88% 100%,color-mix(in srgb,var(--brand) 42%,transparent),transparent 72%),var(--navy)}
+.gate{background:radial-gradient(1100px 620px at 50% -12%,var(--navy-3),var(--navy) 70%)}
+/* onglets : chacun garde sa couleur */
+.mods [data-m="temoins"]{--tc:var(--c-tem)}.mods [data-m="carte"]{--tc:var(--c-map)}.mods [data-m="visites"]{--tc:var(--c-vis)}.mods [data-m="admin"]{--tc:var(--c-adm)}
+.mods button.on{border-bottom-color:var(--tc)}
+.mods .nb{background:var(--tc,var(--brand))}
+@media (min-width:760px){.mods button.on .ic{color:color-mix(in srgb,var(--tc) 55%,#fff)}}
+@media (max-width:759px){
+  .mods button .ic{border-radius:999px;padding:3px 16px;transition:background-color .2s,color .2s}
+  .mods button.on{color:var(--tc)}
+  .mods button.on .ic{background:color-mix(in srgb,var(--tc) 15%,transparent)}
+  .mods button.on::after{display:none}
+  .mods button:not(.on) .ic{color:color-mix(in srgb,var(--tc) 45%,var(--muted))}
+}
+/* menu « + Ajouter » : une pastille de couleur par action */
+.addmenu button{position:relative;padding-left:58px;min-height:58px;justify-content:center}
+.addmenu button::before{content:"";position:absolute;left:12px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:11px;background:var(--ac) center/20px 20px no-repeat;box-shadow:0 3px 8px color-mix(in srgb,var(--ac) 35%,transparent)}
+#aTem{--ac:var(--c-tem)}#aTem::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='7' width='9' height='13.5' rx='1.6'/%3E%3Cpath d='M12.5 11h6.4a1.6 1.6 0 0 1 1.6 1.6v7.9H3.5M7 10.5h2M7 14h2M7 17.5h2'/%3E%3C/svg%3E")}
+#aNote{--ac:var(--c-note)}#aNote::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4.5' width='14' height='16.5' rx='2.2'/%3E%3Cpath d='M9 4.5V3.4h6v1.1M8.6 10h6.8M8.6 13.4h6.8M8.6 16.8h4'/%3E%3C/svg%3E")}
+#aVis{--ac:var(--c-vis)}#aVis::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4.5' width='14' height='16.5' rx='2.2'/%3E%3Cpath d='M9 4.5V3.4h6v1.1M9 12.6l2.1 2.1 4-4.2'/%3E%3C/svg%3E")}
+.addmenu button:hover{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+/* menu du compte : un point de couleur devant Administration et Études */
+#mAdmin,#mEtudes{display:flex;align-items:center;gap:10px}
+#mAdmin[hidden]{display:none}
+#mAdmin::before,#mEtudes::before{content:"";width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+#mAdmin::before{background:var(--c-adm)}#mEtudes::before{background:var(--c-etu)}
+#mEtudes{color:var(--ink)}
+/* fiches de visite : un bandeau de couleur par genre (visite orange, terrain vert, avancement bleu-vert) */
+.vk{background:linear-gradient(165deg,var(--c-vis),color-mix(in srgb,var(--c-vis) 62%,#000))}
+.vk.k-terrain{background:linear-gradient(165deg,#22a565,#13653c)}
+.vk.k-avancement{background:linear-gradient(165deg,#0e98b8,#0b5f78)}
+/* titres des champs dans les cartes : couleur de la section */
+.kv .k{color:var(--brand)}

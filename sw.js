@@ -7,7 +7,7 @@
 //  - tuiles de la carte satellite déjà vues gardées pour le hors ligne (cache « valtera-tuiles », plafonné),
 //    seulement tant qu'il reste de la place : les photos des fiches (IndexedDB) passent avant.
 // Source : build/sw.js du dépôt valtera-dev, écrit par build_vt.py (monter V à chaque déploiement).
-const V = "vte-v53";   // copie d'essai : caches « vte-… »
+const V = "vte-v54";   // copie d'essai : caches « vte-… »
 const TILES = "valtera-tuiles";          // ne commence pas par « vt- » : gardé d'une version à l'autre
 const TMAX = 3000;                       // ≈ 3000 tuiles (≈ 60-90 Mo de satellite) au plus
 const TILE_HOSTS = ["server.arcgisonline.com", "ibasemaps-api.arcgis.com", "static-map-tiles-api.arcgis.com"];

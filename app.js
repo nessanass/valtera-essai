@@ -2442,7 +2442,8 @@ function satThumb(g){const z=18,n=2**z,x=(g[1]+180)/360*n,la=g[0]*Math.PI/180,y=
   for(let j=0;j<2;j++)for(let i=0;i<2;i++)m.append(h("img",{src:esriTile(z,y0+j,x0+i),alt:"",loading:"lazy",decoding:"async",draggable:"false",style:"left:"+(i*256)+"px;top:"+(j*256)+"px",onerror:function(){if(/[?&]token=/.test(this.src)&&!this.dataset.fb){this.dataset.fb="1";this.src=this.src.replace(/^.*?\/rest\/services\//i,ESRI).replace(/\?token=.*$/,"")}else this.style.visibility="hidden"}}));
   return h("div",{class:"sat"},m,h("i",{class:"satpin"}),h("span",{class:"src",text:"Satellite"}))}
 function isPhone(){return window.matchMedia("(max-width:759px)").matches}
-function syncTabs(){const t=curMod==="temoins"&&view==="map"?"carte":curMod;{const v=$("#views");if(v)v.hidden=curMod==="temoins"&&view==="map"}$$("#mods button[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===t))}
+function syncTabs(){const t=curMod==="temoins"&&view==="map"?"carte":curMod;{const v=$("#views");if(v)v.hidden=curMod==="temoins"&&view==="map"}$$("#mods button[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===t));secColor(t)}
+function secColor(t){const r=document.documentElement,s={temoins:1,carte:1,visites:1,admin:1}[t]?t:"temoins";if(r.dataset.sec===s)return;r.dataset.sec=s;requestAnimationFrame(()=>{try{const c=getComputedStyle(r).getPropertyValue("--navy").trim(),m=document.querySelector('meta[name="theme-color"]');if(c&&m)m.setAttribute("content",c)}catch(e){}})}
 function setNb(sel,n){const e=$(sel);if(!e)return;e.hidden=!n;e.textContent=n>999?(Math.round(n/100)/10).toString().replace(".",",")+" k":String(n)}
 function setUser(){const nm=(ME&&(ME.name||ME.email))||"";const u=$("#uName"),a=$("#uAv");if(!u||!a)return;u.textContent=nm||"Mon compte";
   a.textContent=(nm.split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("")||"·").toUpperCase()}
